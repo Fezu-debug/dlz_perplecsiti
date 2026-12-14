@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Скриншот</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: crosshair; user-select: none; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #dim { position: fixed; inset: 0; background: rgba(0,0,0,.45); }
+  #sel { position: fixed; display: none; border: 1.5px solid #6fd3c7; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); box-sizing: border-box; }
+  #size { position: fixed; display: none; padding: 3px 8px; border-radius: 8px; background: #000; color: #f2efe9; font-size: 12px; font-variant-numeric: tabular-nums; }
+  #bar { position: fixed; display: none; gap: 6px; padding: 6px; border-radius: 14px; background: #000; box-shadow: 0 6px 24px rgba(0,0,0,.5); cursor: default; }
+  #bar button { font: inherit; font-size: 13px; color: #f2efe9; background: rgba(255,255,255,.1); border: 0; border-radius: 9px; padding: 7px 14px; cursor: pointer; }
+  #bar button:hover { background: rgba(255,255,255,.2); }
+  #bar button.main { background: #6fd3c7; color: #031412; font-weight: 600; }
+  #hint { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: #000; color: #f2efe9; font-size: 13px; }
+</style>
+</head>
+<body>
+<img id="bg" alt="">
+<div id="dim"></div>
+<div id="sel"></div>
+<div id="size"></div>
+<div id="bar">
+  <button class="main" id="copy">Копировать</button>
+  <button id="save">Сохранить</button>
+  <button id="cancel">Отмена</button>
+</div>
+<div id="hint">Выделите область. Esc отменяет</div>
+<script src="overlay.js"></script>
+</body>
+</html>

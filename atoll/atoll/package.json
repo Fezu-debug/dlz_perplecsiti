@@ -1,0 +1,27 @@
+{
+  "name": "atoll",
+  "productName": "Atoll",
+  "version": "1.0.0",
+  "description": "Личный Dynamic Island для Windows: жидкая пилюля с буфером, полкой, погодой, ИИ и инструментами",
+  "main": "main.js",
+  "author": "me",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "npx electron-builder --win nsis"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  },
+  "build": {
+    "appId": "local.atoll.island",
+    "productName": "Atoll",
+    "files": ["main.js", "preload.js", "lib/**", "renderer/**", "capture/**", "assets/**", "package.json"],
+    "win": { "target": "nsis", "icon": "assets/icon.ico" },
+    "nsis": { "oneClick": true, "perMachine": false }
+  }
+}
